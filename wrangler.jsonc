@@ -15,6 +15,6 @@
   },
   "observability": { "enabled": true },
   "addresses": [
-    "*.akitsul.dev"
+    "*@akitsul.dev"
   ]
 }

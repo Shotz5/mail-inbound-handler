@@ -14,7 +14,7 @@
     "INBOUND_SECRET": "TEMP"
   },
   "observability": { "enabled": true },
-  "addresses" : {
+  "addresses": [
     "*.akitsul.dev"
-  }
+  ]
 }

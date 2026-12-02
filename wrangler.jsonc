@@ -1,0 +1,20 @@
+// Wrangler config for the akitsul.dev Email Worker.
+// Deploy from this folder with `npx wrangler deploy`. Secrets are set
+// separately with `npx wrangler secret put <NAME>`.
+{
+  "name": "mail-inbound-handler",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    "RECEIVER_URL": "https://inbound.akitsul.dev/",
+    // Must be a verified destination address in Email Routing.
+    "FALLBACK_ADDRESS": "TEMP"
+    "ACCESS_CLIENT_ID": "TEMP"
+    "ACCESS_CLIENT_SECRET": "TEMP"
+    "INBOUND_SECRET": "TEMP"
+  },
+  "observability": { "enabled": true }
+  "addresses" : {
+    "*.akitsul.dev"
+  }
+}

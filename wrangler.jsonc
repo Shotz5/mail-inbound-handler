@@ -8,12 +8,12 @@
   "vars": {
     "RECEIVER_URL": "https://inbound.akitsul.dev/",
     // Must be a verified destination address in Email Routing.
-    "FALLBACK_ADDRESS": "TEMP"
-    "ACCESS_CLIENT_ID": "TEMP"
-    "ACCESS_CLIENT_SECRET": "TEMP"
+    "FALLBACK_ADDRESS": "TEMP",
+    "ACCESS_CLIENT_ID": "TEMP",
+    "ACCESS_CLIENT_SECRET": "TEMP",
     "INBOUND_SECRET": "TEMP"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
   "addresses" : {
     "*.akitsul.dev"
   }

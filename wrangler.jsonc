@@ -4,14 +4,32 @@
 {
   "name": "mail-inbound-handler",
   "main": "worker.js",
+  "secrets_store_secrets": [
+    {
+      "binding": "ACCESS_CLIENT_ID",
+      "store_id": "dcf305d86ba948dbaa01ee050ebb858c",
+      "secret_name": "CF_ACCESS_ID"
+    },
+    {
+      "binding": "ACCESS_CLIENT_SECRET",
+      "store_id": "dcf305d86ba948dbaa01ee050ebb858c",
+      "secret_name": "CF_ACCESS_SECRET"
+    },
+    {
+      "binding": "INBOUND_SECRET",
+      "store_id": "dcf305d86ba948dbaa01ee050ebb858c",
+      "secret_name": "INBOUND_SECRET"
+    },
+    {
+      "binding": "FALLBACK_ADDRESS",
+      "store_id": "dcf305d86ba948dbaa01ee050ebb858c",
+      "secret_name": "FALLBACK_ADDRESS"
+    }
+  ],
   "compatibility_date": "2026-11-01",
   "vars": {
-    "RECEIVER_URL": "https://inbound.akitsul.dev/",
+    "RECEIVER_URL": "https://inbound.akitsul.dev/"
     // Must be a verified destination address in Email Routing.
-    "FALLBACK_ADDRESS": "TEMP",
-    "ACCESS_CLIENT_ID": "TEMP",
-    "ACCESS_CLIENT_SECRET": "TEMP",
-    "INBOUND_SECRET": "TEMP"
   },
   "observability": { "enabled": true },
   "addresses": [

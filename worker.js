@@ -12,9 +12,9 @@ var worker_default = {
             "Content-Type": "message/rfc822",
             "X-Envelope-From": message.from,
             "X-Envelope-To": message.to,
-            "X-Inbound-Secret": env.INBOUND_SECRET,
-            "CF-Access-Client-Id": env.ACCESS_CLIENT_ID,
-            "CF-Access-Client-Secret": env.ACCESS_CLIENT_SECRET
+            "X-Inbound-Secret": await env.INBOUND_SECRET.get(),
+            "CF-Access-Client-Id": await env.ACCESS_CLIENT_ID.get(),
+            "CF-Access-Client-Secret": await env.ACCESS_CLIENT_SECRET.get()
           },
           body: readable
         }),
@@ -29,7 +29,7 @@ var worker_default = {
       throw new Error(`receiver answered ${res.status}: ${detail}`);
     } catch (err) {
       console.log(`home delivery failed for ${message.to}: ${err}`);
-      await message.forward(env.FALLBACK_ADDRESS);
+      await message.forward(await env.FALLBACK_ADDRESS.get());
     }
   }
 };
@@ -37,4 +37,3 @@ export {
   worker_default as default
 };
 //# sourceMappingURL=worker.js.map
-
